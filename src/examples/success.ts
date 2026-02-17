@@ -8,6 +8,12 @@ export const runSuccessExample = async (): Promise<void> => {
 
   const listResponse = await listTasks();
   const listData = listResponse.data ?? [];
+  listData.forEach((task) => {
+    console.log(
+      `Task ${task.id}: ${task.title} (completed: ${task.completed})`,
+    );
+  });
+
   console.log("Tasks count:", listData.length);
 
   const detailResponse = await getTaskById({

@@ -6,12 +6,20 @@ export type Task = {
   id: string;
   title: string;
   completed: boolean;
+  priority: number;
+  dueDate?: string;
 };
 
 const seedTasks: Task[] = [
-  { id: "t1", title: "Write OpenAPI spec", completed: true },
-  { id: "t2", title: "Generate SDK", completed: false },
-  { id: "t3", title: "Validate responses", completed: false },
+  {
+    id: "t1",
+    title: "Write OpenAPI spec",
+    completed: true,
+    priority: 1,
+    dueDate: "2024-12-31T23:59:59Z",
+  },
+  { id: "t2", title: "Generate SDK", completed: false, priority: 1 },
+  { id: "t3", title: "Validate responses", completed: false, priority: 2 },
 ];
 
 export const DEFAULT_PORT = 4010;
@@ -43,7 +51,7 @@ export const startMockServer = async (
     const task =
       seedTasks.find((item) => item.id === req.params.id) ?? seedTasks[0];
     // Intentional contract violation for zod response validation demo.
-    res.json({ ...task, completed: "yes" });
+    res.json({ ...task, completed: "true", dueDate: "2024-12" });
   });
 
   const server: Server = createServer(app);

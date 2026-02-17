@@ -62,6 +62,7 @@ components:
         - id
         - title
         - completed
+        - priority
       properties:
         id:
           type: string
@@ -69,3 +70,10 @@ components:
           type: string
         completed:
           type: boolean
+        priority:
+          type: integer
+        dueDate:
+          type: string
+          format: date-time
+        notes:
+          type: string
