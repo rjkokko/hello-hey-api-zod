@@ -2,11 +2,17 @@ import { client } from "../generated/client.gen.js";
 import { getTaskById, listTasks } from "../generated/sdk.gen.js";
 
 export const runSuccessExample = async (): Promise<void> => {
+  const headers = {
+    "x-example-header": "hello-from-example-client",
+  };
+
   client.setConfig({
     baseUrl: "http://localhost:4010",
   });
 
-  const listResponse = await listTasks();
+  const listResponse = await listTasks({
+    headers,
+  });
   const listData = listResponse.data ?? [];
   listData.forEach((task) => {
     console.log(
@@ -18,6 +24,7 @@ export const runSuccessExample = async (): Promise<void> => {
 
   const detailResponse = await getTaskById({
     path: { id: "t1" },
+    headers,
   });
   console.log("Task t1:", detailResponse.data);
 };

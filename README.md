@@ -66,5 +66,6 @@ npm test
 ## Expected behavior
 
 - `example:success` returns valid responses from `/tasks` and `/tasks/{id}`.
-- `example:failure` calls `/tasks/{id}/broken`, where the server returns `completed: "yes"`.
+- `example:success` also shows how to add a custom request header (`x-example-header`) via SDK call options.
+- `example:failure` calls `/tasks/{id}/broken`, where the server returns an invalid payload.
 - Generated SDK response validation uses Zod and throws for the invalid response.
