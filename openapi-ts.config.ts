@@ -13,4 +13,19 @@ export default defineConfig({
       },
     },
   ],
+  parser: {
+    // Incorrect OpenAPI can be patched before processing
+    patch: {
+      schemas: {
+        Task: (schema: any) => {
+          schema.properties = {
+            ...schema.properties,
+            url: {
+              type: "string",
+            },
+          };
+        },
+      },
+    },
+  },
 });

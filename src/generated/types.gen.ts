@@ -8,6 +8,10 @@ export type Task = {
   id: string;
   title: string;
   completed: boolean;
+  priority: number;
+  dueDate?: string;
+  notes?: string;
+  url?: string;
 };
 
 export type ListTasksData = {

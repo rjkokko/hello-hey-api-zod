@@ -5,6 +5,7 @@
     "test": "vitest run",
     "test:types": "tsc --noEmit",
     "generate": "openapi-ts -f openapi-ts.config.ts",
+    "openapi-ts": "openapi-ts",
     "server": "tsx src/server/mock-server.ts",
     "example:success": "tsx src/examples/success.ts",
     "example:failure": "tsx src/examples/failure.ts",

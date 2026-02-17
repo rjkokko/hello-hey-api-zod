@@ -6,6 +6,10 @@ export const zTask = z.object({
   id: z.string(),
   title: z.string(),
   completed: z.boolean(),
+  priority: z.int(),
+  dueDate: z.optional(z.iso.datetime()),
+  notes: z.optional(z.string()),
+  url: z.optional(z.string()),
 });
 
 export const zListTasksData = z.object({
