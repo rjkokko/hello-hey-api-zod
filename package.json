@@ -1,0 +1,36 @@
+{
+  "name": "hello-hey-openapi-zod",
+  "version": "0.1.0",
+  "scripts": {
+    "test": "vitest run",
+    "test:types": "tsc --noEmit",
+    "generate": "openapi-ts -f openapi-ts.config.ts",
+    "server": "tsx src/server/mock-server.ts",
+    "example:success": "tsx src/examples/success.ts",
+    "example:failure": "tsx src/examples/failure.ts",
+    "example:all": "tsx src/examples/run-all.ts",
+    "format": "prettier --write ."
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "express": "^5.2.1",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@hey-api/openapi-ts": "^0.92.4",
+    "@types/express": "^5.0.6",
+    "@types/node": "^25.2.3",
+    "prettier": "^3.8.1",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.18"
+  }
+}
